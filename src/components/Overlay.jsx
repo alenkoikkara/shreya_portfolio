@@ -116,8 +116,8 @@ export const Overlay = () => {
       autoAlpha: 0,
       y: 20,
       scrollTrigger: {
-        start: () => window.innerHeight * 27.5,
-        end: () => window.innerHeight * 28.5,
+        start: () => window.innerHeight * 29,
+        end: () => window.innerHeight * 30,
         scrub: true
       }
     });
@@ -144,7 +144,7 @@ export const Overlay = () => {
       9 * unit,            // Skills
       17.5 * unit,           // Tools
       21.0 * unit,           // Journey
-      28.5 * unit            // Contact
+      30 * unit              // Contact
     ];
 
     const nextTarget = targets.find(t => t > currentScroll + 100);

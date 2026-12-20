@@ -121,7 +121,7 @@ export const MobileCarousel = () => {
 
       {/* JOURNEY LIST */}
       <div className="w-full flex flex-col items-center justify-center py-12 border-black/10 gap-16">
-        {["AZUGA", "OPTUM", "TML", "ISRO"].map((role, i) => (
+        {["TARGET", "AZUGA", "OPTUM", "TML", "ISRO"].map((role, i) => (
           <div key={i} className="text-5xl text-center font-bold tracking-widest">{role}</div>
         ))}
       </div>

@@ -1,3 +1,4 @@
+import targetLogo from '../assets/logo/targetlogo.svg';
 import azugaLogo from '../assets/logo/azugalogo.png';
 import optumLogo from '../assets/logo/optumlogo.png';
 import tmlLogo from '../assets/logo/techmachinerylogo.png';
@@ -7,6 +8,15 @@ import bridgeston from '../assets/icons/bridgestone.png';
 import unitedhealthcare from '../assets/icons/uhc.png';
 
 export const JOURNEY_DATA = [
+  { 
+    role: "TARGET", 
+    subtext: "TARGET CORPORATION", 
+    logo: targetLogo, 
+    subIcon: '', 
+    position: [0, 0, 0], 
+    logoScale: [2.2, 2.2], 
+    subIconScale: [0.8, 0.8] 
+  },
   { 
     role: "AZUGA", 
     subtext: "BY BRIDGESTONE", 

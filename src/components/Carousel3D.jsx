@@ -80,7 +80,7 @@ export function Carousel3D({ bokehRef, ...props }) {
       scrollTrigger: {
         trigger: document.body,
         start: "top top",
-        end: () => window.innerHeight * 35, // Lengthened scroll length to slow animations
+        end: () => window.innerHeight * 36.5, // Lengthened scroll length to slow animations
         scrub: 3,
       }
     });

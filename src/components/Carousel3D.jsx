@@ -2,7 +2,7 @@ import { useThree } from "@react-three/fiber";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 import { RADIUS, THETA, PIN_DURATION, DRUM_SPEED, NUM_CARDS, JOURNEY_DATA } from "../config/carouselConfig";
@@ -55,8 +55,24 @@ export function Carousel3D({ bokehRef, ...props }) {
 
   const [isToolsActive, setIsToolsActive] = useState(false);
 
-  const { size } = useThree();
-  const responsiveScale = size.width / 1440;
+  // ─── Responsive framing ───────────────────────────────────────────────────
+  // The scene is designed for a 64° vertical FOV at a 16:9 viewport. On wider
+  // screens we keep that FOV (more room at the sides); on narrower screens we
+  // widen the vertical FOV so the horizontal field of view stays constant.
+  // This zooms the whole image uniformly, so the drum, text and foreground
+  // models keep the same composition on every screen size/resolution.
+  const { size, camera } = useThree();
+  useEffect(() => {
+    const BASE_FOV = 64;
+    const BASE_ASPECT = 16 / 9;
+    const aspect = size.width / size.height;
+    const halfTan = Math.tan(THREE.MathUtils.degToRad(BASE_FOV / 2));
+    camera.fov =
+      aspect >= BASE_ASPECT
+        ? BASE_FOV
+        : THREE.MathUtils.radToDeg(2 * Math.atan((halfTan * BASE_ASPECT) / aspect));
+    camera.updateProjectionMatrix();
+  }, [size.width, size.height, camera]);
 
   useGSAP(() => {
     // ─── Setup GSAP Timeline with ScrollTrigger ─────────────────────────────
@@ -415,7 +431,7 @@ export function Carousel3D({ bokehRef, ...props }) {
 
 
   return (
-    <group scale={responsiveScale}>
+    <group>
       <DrumSection 
         drumRef={ref}
         textRefs={{ text1, text2, text3, text4, text5 }}
